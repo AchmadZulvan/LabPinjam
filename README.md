@@ -54,14 +54,6 @@ python app.py
 Port bawaan 5001 (port 5000 dipakai AirPlay di macOS). Ganti dengan `PORT=8000 python app.py`.
 Untuk produksi: `gunicorn -w 1 -b 0.0.0.0:5001 app:app` (satu worker karena data in-memory).
 
-### Deploy ke Vercel
-Proyek ini sudah dilengkapi `vercel.json`, `api/index.py`, dan `requirements.txt` di root repositori:
-1. Install Vercel CLI (`npm i -g vercel`) atau hubungkan repositori GitHub ke dashboard Vercel.
-2. Jalankan `vercel` (atau `vercel --prod`) dari folder root proyek.
-3. Opsional: atur Environment Variable `SECRET_KEY` di pengaturan proyek Vercel untuk penandatanganan token autentikasi.
-
-> Catatan: Karena data masih disimpan **in-memory** tanpa database, perubahan data selama runtime bersifat sementara per instance serverless dan akan kembali ke data awal saat instance di-restart.
-
 ## Akun demo
 | Peran | Username / NIM | Kata sandi |
 |---|---|---|
